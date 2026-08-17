@@ -93,5 +93,5 @@ Accuracy is paramount when evaluating 100 developer portals. The pipeline uses a
 
 ## 📬 Contact & Submission
 
-- **Author**: AI Product Ops Candidate
-- **Target Role**: AI Product Ops Intern @ Composio
+- **Author**: Ayushman
+
