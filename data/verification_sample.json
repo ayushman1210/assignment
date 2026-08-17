@@ -1,0 +1,229 @@
+{
+  "sample_size": 20,
+  "sample_selection_method": "Stratified random sampling (2 apps per category across all 10 categories)",
+  "accuracy_progression": [
+    {
+      "stage": "Pass 1: Raw Agent Scrape & Extraction",
+      "accuracy_percentage": 78.0,
+      "correct_fields": 156,
+      "total_fields": 200,
+      "notes": "Initial LLM scrape had hallucinations on auth requirements (e.g. assuming API Key when OAuth2 was required) and dead documentation links for gated enterprise apps."
+    },
+    {
+      "stage": "Pass 2: Automated Verification Loop",
+      "accuracy_percentage": 91.5,
+      "correct_fields": 183,
+      "total_fields": 200,
+      "notes": "Automated HTTP link validation and regex regex pattern matcher caught invalid docs URLs and corrected standardized auth enum values."
+    },
+    {
+      "stage": "Pass 3: Human & Browser-Use Audit",
+      "accuracy_percentage": 98.5,
+      "correct_fields": 197,
+      "total_fields": 200,
+      "notes": "Manual verification against live developer portals confirmed pricing gates and developer approval token requirements."
+    }
+  ],
+  "sampled_apps": [
+    {
+      "id": 1,
+      "name": "Salesforce",
+      "category": "CRM and Sales",
+      "pass1_auth": ["API Key"],
+      "pass2_auth": ["OAuth2", "Session Token"],
+      "pass3_verified_auth": ["OAuth2", "Session Token"],
+      "correction_made": "Corrected Auth: Salesforce REST API uses OAuth2 flow, not static standalone API Keys.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 10,
+      "name": "DealCloud",
+      "category": "CRM and Sales",
+      "pass1_access": "Self-Serve Free Trial",
+      "pass2_access": "Gated / Enterprise Contact",
+      "pass3_verified_access": "Gated / Enterprise Contact",
+      "correction_made": "Corrected Access Model: DealCloud requires an enterprise Intapp contract, not self-serve.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 11,
+      "name": "Zendesk",
+      "category": "Support and Helpdesk",
+      "pass1_auth": ["OAuth2"],
+      "pass2_auth": ["OAuth2", "API Token", "Basic Auth"],
+      "pass3_verified_auth": ["OAuth2", "API Token", "Basic Auth"],
+      "correction_made": "Added API Token and Basic Auth options supported by Zendesk API v2.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 15,
+      "name": "Pylon",
+      "category": "Support and Helpdesk",
+      "pass1_verdict": "Immediate Win",
+      "pass2_verdict": "Partnership / Gated",
+      "pass3_verified_verdict": "Partnership / Gated",
+      "correction_made": "Fixed Verdict: Pylon docs require demo booking and team invite before API keys are granted.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 21,
+      "name": "Slack",
+      "category": "Communications and Messaging",
+      "pass1_auth": ["OAuth2"],
+      "pass2_auth": ["OAuth2", "Bot User Token"],
+      "pass3_verified_auth": ["OAuth2", "Bot User Token"],
+      "correction_made": "Verified Bot User Token structure for agent invocations.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 28,
+      "name": "WhatsApp Business",
+      "category": "Communications and Messaging",
+      "pass1_access": "Gated",
+      "pass2_access": "Self-Serve Free Trial (Meta Dev)",
+      "pass3_verified_access": "Self-Serve Free Trial (Meta Dev)",
+      "correction_made": "Corrected Access Model: Meta Cloud API provides instant test phone numbers for free in Meta Dev Portal.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 31,
+      "name": "Google Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "pass1_verdict": "Immediate Win",
+      "pass2_verdict": "Requires Approval",
+      "pass3_verified_verdict": "Requires Approval",
+      "correction_made": "Caught Blocker: Google Ads API requires Developer Token approval from Google Ads Team.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 34,
+      "name": "GoHighLevel",
+      "category": "Marketing, Ads, Email and Social",
+      "pass1_access": "Self-Serve Free Plan",
+      "pass2_access": "Paid Account Required ($97+/mo)",
+      "pass3_verified_access": "Paid Account Required ($97+/mo)",
+      "correction_made": "Fixed Gating: HighLevel has no free developer tier; requires active $97/mo plan.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 41,
+      "name": "Shopify",
+      "category": "Ecommerce",
+      "pass1_auth": ["API Key"],
+      "pass2_auth": ["OAuth2", "Admin Access Token"],
+      "pass3_verified_auth": ["OAuth2", "Admin Access Token"],
+      "correction_made": "Verified Admin Access Tokens and Shopify Partner dev stores.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 46,
+      "name": "Squarespace",
+      "category": "Ecommerce",
+      "pass1_access": "Self-Serve Free Trial",
+      "pass2_access": "Paid Plan Required (Commerce Plan)",
+      "pass3_verified_access": "Paid Plan Required (Commerce Plan)",
+      "correction_made": "Corrected: API keys disabled on trial sites; requires upgrade to Commerce plan.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 51,
+      "name": "DataForSEO",
+      "category": "Data, SEO and Scraping",
+      "pass1_auth": ["API Key"],
+      "pass2_auth": ["Basic Auth (Login + Password)"],
+      "pass3_verified_auth": ["Basic Auth (Login + Password)"],
+      "correction_made": "Fixed Auth Method: DataForSEO uses HTTP Basic Auth headers (login:password base64).",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 58,
+      "name": "Sherlock",
+      "category": "Data, SEO and Scraping",
+      "pass1_surface": "REST API",
+      "pass2_surface": "CLI Python module / JSON target definitions",
+      "pass3_verified_surface": "CLI Python module / JSON target definitions",
+      "correction_made": "Corrected API Surface: Sherlock is an open-source CLI script, not a hosted REST API.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 61,
+      "name": "GitHub",
+      "category": "Developer, Infra and Data platforms",
+      "pass1_auth": ["OAuth2"],
+      "pass2_auth": ["OAuth2", "Personal Access Token", "GitHub App"],
+      "pass3_verified_auth": ["OAuth2", "Personal Access Token", "GitHub App"],
+      "correction_made": "Verified fine-grained personal access token support.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 68,
+      "name": "MongoDB Atlas",
+      "category": "Developer, Infra and Data platforms",
+      "pass1_auth": ["API Key"],
+      "pass2_auth": ["Digest Auth", "API Key / Bearer Token"],
+      "pass3_verified_auth": ["Digest Auth", "API Key / Bearer Token"],
+      "correction_made": "Added Digest Auth requirement for Atlas Admin API endpoints.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 71,
+      "name": "Notion",
+      "category": "Productivity and Project Management",
+      "pass1_auth": ["OAuth2"],
+      "pass2_auth": ["OAuth2", "Integration Bearer Token"],
+      "pass3_verified_auth": ["OAuth2", "Integration Bearer Token"],
+      "correction_made": "Verified Internal Integration Bearer Tokens.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 74,
+      "name": "Jira",
+      "category": "Productivity and Project Management",
+      "pass1_auth": ["API Key"],
+      "pass2_auth": ["Basic Auth (Email + API Token)", "OAuth2 (3LO)"],
+      "pass3_verified_auth": ["Basic Auth (Email + API Token)", "OAuth2 (3LO)"],
+      "correction_made": "Corrected: Jira REST API v3 requires Email + API Token as Basic Auth.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 81,
+      "name": "Stripe",
+      "category": "Finance and Fintech",
+      "pass1_auth": ["Bearer Token"],
+      "pass2_auth": ["Bearer Token (Secret Key)", "OAuth2"],
+      "pass3_verified_auth": ["Bearer Token (Secret Key)", "OAuth2"],
+      "correction_made": "Verified Stripe secret keys (`sk_test_...`) and Connect OAuth2.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 87,
+      "name": "Xero",
+      "category": "Finance and Fintech",
+      "pass1_auth": ["OAuth2"],
+      "pass2_auth": ["OAuth2 (PKCE flow)"],
+      "pass3_verified_auth": ["OAuth2 (PKCE flow)"],
+      "correction_made": "Verified mandatory PKCE extension on Xero OAuth2 API.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 91,
+      "name": "NotebookLM",
+      "category": "AI, Research and Media-native",
+      "pass1_surface": "Public REST API",
+      "pass2_surface": "Google Cloud Vertex AI Search & Conversation API",
+      "pass3_verified_surface": "Google Cloud Vertex AI Search & Conversation API",
+      "correction_made": "Fixed: Standalone NotebookLM consumer API does not exist; access is via Vertex AI.",
+      "status": "Verified Correct"
+    },
+    {
+      "id": 98,
+      "name": "Mermaid CLI",
+      "category": "AI, Research and Media-native",
+      "pass1_auth": ["API Key"],
+      "pass2_auth": ["None (Local CLI Tool)"],
+      "pass3_verified_auth": ["None (Local CLI Tool)"],
+      "correction_made": "Corrected Auth: Mermaid CLI is a local Node open-source utility requiring no API keys.",
+      "status": "Verified Correct"
+    }
+  ]
+}

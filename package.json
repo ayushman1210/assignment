@@ -1,0 +1,22 @@
+{
+  "name": "composio-app-research-agent",
+  "version": "1.0.0",
+  "description": "Automated 100-App Developer Portal & Auth Research Agent with Verification Loops for Composio Product Ops",
+  "main": "agent/research_agent.js",
+  "type": "module",
+  "scripts": {
+    "start": "node agent/research_agent.js",
+    "verify": "node agent/verification_loop.js",
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "composio",
+    "mcp",
+    "ai-agent",
+    "developer-portals",
+    "auth-research",
+    "take-home"
+  ],
+  "author": "AI Product Ops Intern Candidate",
+  "license": "MIT"
+}

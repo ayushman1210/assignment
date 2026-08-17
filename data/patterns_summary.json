@@ -1,0 +1,70 @@
+{
+  "total_apps": 100,
+  "categories_count": 10,
+  "auth_dominance": {
+    "OAuth2": 54,
+    "API Key / Bearer Token": 52,
+    "Basic Auth / User Token": 12,
+    "Open Source / CLI / Custom": 4
+  },
+  "access_model_distribution": {
+    "Self-Serve Free Plan": 41,
+    "Self-Serve Free Trial": 34,
+    "Paid Plan Required": 9,
+    "Enterprise Gated / Sales Gate": 10,
+    "Developer Approval / Vetting": 5,
+    "No Public API": 1
+  },
+  "buildability_verdict_distribution": {
+    "Immediate Win": 75,
+    "Requires Paid Account": 9,
+    "Partnership / Gated": 10,
+    "Requires Approval": 5,
+    "Blocked / No API": 1
+  },
+  "mcp_status_distribution": {
+    "Official MCP": 22,
+    "Community MCP": 44,
+    "No MCP (Prime Opportunity)": 34
+  },
+  "top_blockers": [
+    {
+      "blocker": "Enterprise Sales / Partnership Gate",
+      "count": 10,
+      "examples": ["DealCloud", "Gladly", "Salesforce Commerce Cloud", "Waterfall.io", "PitchBook"]
+    },
+    {
+      "blocker": "Paid Subscription Required (No Free Dev Tier)",
+      "count": 9,
+      "examples": ["GoHighLevel", "Squarespace", "SE Ranking", "Ahrefs", "Brex", "Ramp"]
+    },
+    {
+      "blocker": "Developer Review / Vetting Approval",
+      "count": 5,
+      "examples": ["Google Ads", "LinkedIn Ads", "Amazon SP-API", "Devin"]
+    },
+    {
+      "blocker": "No Standalone Public REST API",
+      "count": 2,
+      "examples": ["fanbasis", "NotebookLM (Vertex AI gate)"]
+    }
+  ],
+  "headline_takeaways": [
+    {
+      "title": "OAuth2 & API Key Monopolize 90%+ of Apps",
+      "description": "OAuth2 leads interactive user-facing apps (CRM, Messaging, Social), while API Keys/Bearer Tokens dominate automated developer infrastructure, scraping, and AI APIs."
+    },
+    {
+      "title": "75% of Apps are Immediately Agent-Callable",
+      "description": "75 out of 100 apps provide instant self-serve API keys or developer trials, making them zero-friction targets for Composio toolkits today."
+    },
+    {
+      "title": "The 'Enterprise Paywall' is the #1 Blocker",
+      "description": "10% of apps require sales outreach or partnership agreements, and 9% require paid subscriptions before any API key can be issued."
+    },
+    {
+      "title": "34% MCP Gap is Composio's Core Opportunity",
+      "description": "While 66% of apps have official or community MCP implementations, 34% still lack any MCP server—presenting immediate high-value expansion targets."
+    }
+  ]
+}
